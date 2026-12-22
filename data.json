@@ -46,84 +46,280 @@
     {
       "id": "ch-1",
       "number": 1,
-      "title": "Contraintes & Loi de Hooke",
-      "titleAr": "الإجهادات وقانون هوك",
-      "description": "Bases de la résistance des matériaux : contrainte normale et comportement élastique linéaire.",
-      "descriptionAr": "أساسيات مقاومة المواد: الإجهاد العمودي والسلوك المرن الخطي.",
+      "title": "Notion de Tenseur",
+      "titleAr": "مفهوم الموتر (Tenseur)",
+      "description": "Convention d'Einstein, symboles δᵢⱼ et εᵢⱼₖ, transformations de repère, diagonalisation et invariants.",
+      "descriptionAr": "قاعدة أينشتاين، رمزا كرونيكر وليفي-تشيفيتا، تحويل المحاور، التقطير، وثوابت الموتر.",
       "lessons": [
         {
           "id": "ch1-l1",
-          "title": "Contrainte normale",
-          "titleAr": "الإجهاد العمودي",
+          "title": "Définitions & Convention d'Einstein",
+          "titleAr": "التعريفات وقاعدة أينشتاين",
           "icon": "compress",
           "xpReward": 20,
           "concept": {
-            "termFr": "La contrainte normale (σ)",
-            "termAr": "الإجهاد العمودي",
-            "summaryFr": "Intensité d'une force normale appliquée par unité de surface.",
-            "explanationAr": "عندما تتعرض قطعة ميكانيكية لقوة شدّ أو ضغط عمودية على مقطعها العرضي، نسمي حاصل قسمة هذه القوة على مساحة المقطع بالإجهاد العمودي. تقاس القوة بالنيوتن (N) والمساحة بالمتر المربع (m²)، لذلك وحدة الإجهاد في النظام الدولي هي الباسكال (Pa)، وغالباً ما نستخدم الميغاباسكال (MPa) في الهندسة الميكانيكية لأن 1 MPa = 1 N/mm².",
-            "formula": "σ = F / S",
+            "termFr": "Indice muet, indice libre & Ordre d'un tenseur",
+            "termAr": "المؤشر المكرر، المؤشر الحر ورتبة الموتر",
+            "summaryFr": "Le nombre d'indices libres détermine l'ordre du tenseur. Un indice répété 2 fois indique une sommation implicite de 1 à 3.",
+            "explanationAr": "في الترميز الدليلي (Notation indicielle): إذا تكرر مؤشر مرتين في حد واحد يُسمى مؤشراً مكرراً أو صامتاً (indice muet) ويُجمع عليه تلقائياً من 1 إلى 3 (قاعدة أينشتاين). أما عدد المؤشرات الحرة (الموجودة مرة واحدة) فيعطي رتبة الموتر: 0 = سلمي (Scalaire)، 1 = متجه (Vecteur)، 2 = موتر من الرتبة الثانية (مصفوفة 3×3).",
+            "formula": "qᵢ = Tᵢⱼ Pⱼ   (i libre, j muet)",
             "formulaLegend": [
-              { "symbol": "σ", "meaningFr": "Contrainte normale (Pa ou MPa)", "meaningAr": "الإجهاد العمودي" },
-              { "symbol": "F", "meaningFr": "Force normale appliquée (N)", "meaningAr": "القوة العمودية المطبّقة" },
-              { "symbol": "S", "meaningFr": "Aire de la section droite (m² ou mm²)", "meaningAr": "مساحة المقطع العرضي" }
+              { "symbol": "0 libre", "meaningFr": "Scalaire (ex: Aᵢᵢ, aᵢbⱼSᵢⱼ)", "meaningAr": "مقدار سلمي (عدد واحد)" },
+              { "symbol": "1 libre", "meaningFr": "Vecteur (ex: Fᵢ, Bᵢⱼⱼ, AᵢTᵢⱼ)", "meaningAr": "شعاع (3 مركبات)" },
+              { "symbol": "2 libres", "meaningFr": "Tenseur d'ordre 2 (ex: Rᵢⱼ, Tᵢⱼ)", "meaningAr": "موتر من الرتبة 2 (مصفوفة 3×3)" }
             ],
-            "videoUrl": "https://www.youtube.com/results?search_query=contrainte+normale+RDM+elasticite+cours",
+            "videoUrl": "https://www.youtube.com/results?search_query=convention+einstein+notation+indicielle+elasticite",
             "videoLabel": "Voir l'explication vidéo"
           },
           "questions": [
             {
-              "id": "q-1",
-              "promptFr": "Une barre de section S = 200 mm² est soumise à une force de traction F = 10 000 N. Quelle est la contrainte normale σ ?",
-              "promptAr": "قضيب مساحة مقطعه 200 mm² يخضع لقوة شد قدرها 10 000 N. ما هي قيمة الإجهاد العمودي σ؟",
-              "formula": "σ = F / S   |   1 MPa = 1 N/mm²",
+              "id": "q1-1",
+              "promptFr": "D'après la Série 1 (Ex. 1), quelle est la nature de l'expression Bᵢⱼⱼ ?",
+              "promptAr": "حسب السلسلة 1 (التمرين 1)، ما هي طبيعة العبارة Bᵢⱼⱼ؟",
+              "formula": "Bᵢⱼⱼ = Bᵢ₁₁ + Bᵢ₂₂ + Bᵢ₃₃",
               "options": [
-                { "id": "a", "text": "20 MPa", "isFormula": true },
-                { "id": "b", "text": "50 MPa", "isFormula": true },
-                { "id": "c", "text": "500 MPa", "isFormula": true },
-                { "id": "d", "text": "5 MPa", "isFormula": true }
+                { "id": "a", "text": "Scalaire (ordre 0)", "isFormula": false },
+                { "id": "b", "text": "Vecteur (ordre 1)", "isFormula": false },
+                { "id": "c", "text": "Tenseur d'ordre 2 (matrice 3×3)", "isFormula": false },
+                { "id": "d", "text": "Tenseur d'ordre 3", "isFormula": false }
               ],
               "correctOptionId": "b",
-              "explanationAr": "نطبق القانون مباشرة: σ = F / S = 10 000 / 200 = 50 N/mm². وبما أن 1 N/mm² يساوي 1 MPa، فإن النتيجة الصحيحة هي 50 MPa.",
-              "explanationFr": "σ = 10 000 N / 200 mm² = 50 N/mm² = 50 MPa."
+              "explanationAr": "لدينا 3 مؤشرات في المجموع (i, j, j). المؤشر j تكرر مرتين فهو مكرر (muet) ويُلغى بالجمع، ويبقى مؤشر حر واحد هو i. إذن العبارة تمثل متجهاً (Vecteur).",
+              "explanationFr": "3 indices au total − 2 indices muets (j) = 1 indice libre (i) → Vecteur."
+            },
+            {
+              "id": "q1-2",
+              "promptFr": "Quelle est la nature de l'expression aᵢ bⱼ Sᵢⱼ ?",
+              "promptAr": "ما هي طبيعة العبارة aᵢ bⱼ Sᵢⱼ؟",
+              "formula": "Total = 4 indices (i, j, i, j)",
+              "options": [
+                { "id": "a", "text": "Scalaire (ordre 0)", "isFormula": false },
+                { "id": "b", "text": "Vecteur (ordre 1)", "isFormula": false },
+                { "id": "c", "text": "Matrice 3×3 (ordre 2)", "isFormula": false },
+                { "id": "d", "text": "Expression invalide", "isFormula": false }
+              ],
+              "correctOptionId": "a",
+              "explanationAr": "المؤشر i تكرر مرتين (مكرر) والمؤشر j تكرر مرتين (مكرر)، أي 4 − 4 = 0 مؤشر حر. إذن النتيجة هي عدد سلمي (Scalaire) عبارة عن مجموع 9 حدود.",
+              "explanationFr": "4 indices au total − 4 indices muets (2i + 2j) = 0 indice libre → Scalaire."
+            },
+            {
+              "id": "q1-3",
+              "promptFr": "Dans la relation Aⱼⱼᵢ + BₖᵢCₖ − DⱼEⱼₗ, quelle est la nature de chaque terme monôme ?",
+              "promptAr": "في المعادلة Aⱼⱼᵢ + BₖᵢCₖ − DⱼEⱼₗ، ما هي طبيعة كل حد؟",
+              "formula": "Aⱼⱼᵢ + BₖᵢCₖ − DⱼEⱼₗ",
+              "options": [
+                { "id": "a", "text": "Des scalaires", "isFormula": false },
+                { "id": "b", "text": "Des vecteurs (1 indice libre par terme)", "isFormula": false },
+                { "id": "c", "text": "Des tenseurs d'ordre 2", "isFormula": false },
+                { "id": "d", "text": "Un mélange de scalaires et vecteurs", "isFormula": false }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "في الحد الأول i حر (j مكرر)، في الثاني i حر (k مكرر)، في الثالث L حر (j مكرر). لكل حد مؤشر حر واحد، أي أننا نجمع متجهات (Cohérence des équations).",
+              "explanationFr": "Chaque terme monôme possède exactement 1 indice libre (i, i et L) : il s'agit d'une somme de vecteurs."
             }
           ]
         },
         {
           "id": "ch1-l2",
-          "title": "Loi de Hooke",
-          "titleAr": "قانون هوك",
+          "title": "Kronecker (δᵢⱼ) & Levi-Civita (εᵢⱼₖ)",
+          "titleAr": "رمزا كرونيكر وليفي-تشيفيتا",
           "icon": "spring",
           "xpReward": 25,
           "concept": {
-            "termFr": "Loi de Hooke uniaxiale",
-            "termAr": "قانون هوك في الحالة أحادية المحور",
-            "summaryFr": "Proportionnalité entre la contrainte et la déformation dans le domaine élastique.",
-            "explanationAr": "في المجال المرن الخطي للمادة، يتناسب الإجهاد العمودي (σ) طردياً مع التشوه النسبي الطولي (ε). ثابت التناسب يُسمى معامل يونغ (E) ويعبّر عن صلابة المادة (مقاومتها للتشوه): فكلما كان معامل يونغ أكبر كانت المادة أصلب، مثل الفولاذ مقارنةً بالألمنيوم.",
-            "formula": "σ = E · ε    avec    ε = ΔL / L₀",
+            "termFr": "Symboles δᵢⱼ et εᵢⱼₖ",
+            "termAr": "رمز كرونيكر ورمز التبديل (ليفي-تشيفيتا)",
+            "summaryFr": "δᵢⱼ vaut 1 si i=j et 0 sinon (matrice identité). εᵢⱼₖ vaut +1 (permutation paire), −1 (impaire), ou 0 (indices répétés).",
+            "explanationAr": "رمز كرونيكر δᵢⱼ يمثل مصفوفة الوحدة (1 إذا تساوى الدليلان و0 إذا اختلفا). أما رمز ليفي-تشيفيتا εᵢⱼₖ فيعطي (+1) للتبديلات الزوجية (123, 231, 312)، و(−1) للفردية (132, 213, 321)، و(0) إذا تكرر أي دليلين.",
+            "formula": "δᵢᵢ = 3  |  δᵢⱼAᵢₖ = Aⱼₖ  |  εᵢⱼₖεₕⱼₖ = 2δᵢₕ",
             "formulaLegend": [
-              { "symbol": "E", "meaningFr": "Module de Young (GPa ou MPa)", "meaningAr": "معامل يونغ (الصلابة)" },
-              { "symbol": "ε", "meaningFr": "Déformation longitudinale (sans unité)", "meaningAr": "التشوه النسبي الطولي" },
-              { "symbol": "ΔL / L₀", "meaningFr": "Allongement relatif de la barre", "meaningAr": "الاستطالة مقسومة على الطول الأصلي" }
+              { "symbol": "δᵢⱼ", "meaningFr": "1 si i = j, 0 si i ≠ j", "meaningAr": "مصفوفة الوحدة (Kronecker)" },
+              { "symbol": "εᵢⱼₖ = +1", "meaningFr": "(1,2,3), (2,3,1), (3,1,2)", "meaningAr": "تبديل زوجي (موجب)" },
+              { "symbol": "εᵢⱼₖ = −1", "meaningFr": "(1,3,2), (2,1,3), (3,2,1)", "meaningAr": "تبديل فردي (سالب)" }
             ],
-            "videoUrl": "https://www.youtube.com/results?search_query=loi+de+hooke+module+de+young+elasticite",
+            "videoUrl": "https://www.youtube.com/results?search_query=symbole+kronecker+levi+civita+elasticite+TD",
             "videoLabel": "Voir l'explication vidéo"
           },
           "questions": [
             {
-              "id": "q-2",
-              "promptFr": "Selon la loi de Hooke (σ = E · ε), quelle est l'unité du module de Young E dans le Système International ?",
-              "promptAr": "حسب قانون هوك (σ = E · ε)، ما هي وحدة معامل يونغ E في النظام الدولي للوحدات؟",
-              "formula": "E = σ / ε",
+              "id": "q2-1",
+              "promptFr": "Que vaut l'expression δᵢⱼ δᵢₖ δⱼₖ (Série 1, Ex. 2) ?",
+              "promptAr": "ما هي قيمة العبارة δᵢⱼ δᵢₖ δⱼₖ (السلسلة 1، التمرين 2)؟",
+              "formula": "δᵢⱼ δᵢₖ δⱼₖ",
               "options": [
-                { "id": "a", "text": "N (Newton)", "isFormula": true },
-                { "id": "b", "text": "m / m (sans unité)", "isFormula": true },
-                { "id": "c", "text": "Pa (Pascal)", "isFormula": true },
-                { "id": "d", "text": "N · m (Newton-mètre)", "isFormula": true }
+                { "id": "a", "text": "1", "isFormula": true },
+                { "id": "b", "text": "3", "isFormula": true },
+                { "id": "c", "text": "9", "isFormula": true },
+                { "id": "d", "text": "27", "isFormula": true }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "لا تكون الحدود غير معدومة إلا عندما يتساوى i = j = k، أي 3 حدود فقط: (1,1,1) و(2,2,2) و(3,3,3). إذن 1 + 1 + 1 = 3.",
+              "explanationFr": "Seuls les termes i = j = k subsistent : 1 + 1 + 1 = 3."
+            },
+            {
+              "id": "q2-2",
+              "promptFr": "Que vaut la contraction εᵢⱼₖ εₖⱼᵢ (Série 1, Ex. 4) ?",
+              "promptAr": "ما هي قيمة الجداء εᵢⱼₖ εₖⱼᵢ (السلسلة 1، التمرين 4)؟",
+              "formula": "εᵢⱼₖ εₖⱼᵢ = ?",
+              "options": [
+                { "id": "a", "text": "+6", "isFormula": true },
+                { "id": "b", "text": "−6", "isFormula": true },
+                { "id": "c", "text": "0", "isFormula": true },
+                { "id": "d", "text": "3", "isFormula": true }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "عكس ترتيب المؤشرات (i,j,k → k,j,i) يعكس الإشارة دائماً. وبما أنه توجد 6 تبديلات غير معدومة، كل واحد يعطي (+1)(−1) أو (−1)(+1) = −1، فإن المجموع هو −6.",
+              "explanationFr": "6 permutations non nulles donnant chacune −1 → somme égale à −6."
+            },
+            {
+              "id": "q2-3",
+              "promptFr": "Pour Fᵢ = εᵢⱼₖ Tⱼₖ, quelle est la première composante F₁ (Série 1, Ex. 3) ?",
+              "promptAr": "من أجل Fᵢ = εᵢⱼₖ Tⱼₖ، ما هي المركبة الأولى F₁ (السلسلة 1، التمرين 3)؟",
+              "formula": "F₁ = ε₁ⱼₖ Tⱼₖ",
+              "options": [
+                { "id": "a", "text": "T₂₃ − T₃₂", "isFormula": true },
+                { "id": "b", "text": "T₂₃ + T₃₂", "isFormula": true },
+                { "id": "c", "text": "T₁₂ − T₂₁", "isFormula": true },
+                { "id": "d", "text": "0", "isFormula": true }
+              ],
+              "correctOptionId": "a",
+              "explanationAr": "عندما يكون i = 1، القيم غير المعدومة لـ (j, k) هي (2, 3) حيث ε₁₂₃ = +1 و(3, 2) حيث ε₁₃₂ = −1. إذن F₁ = T₂₃ − T₃₂.",
+              "explanationFr": "Pour i = 1, seuls ε₁₂₃ = +1 et ε₁₃₂ = −1 sont non nuls → F₁ = T₂₃ − T₃₂."
+            }
+          ]
+        },
+        {
+          "id": "ch1-l3",
+          "title": "Transformations & Symétrie",
+          "titleAr": "التحويلات والتماثل",
+          "icon": "compress",
+          "xpReward": 30,
+          "concept": {
+            "termFr": "Matrice de passage aᵢⱼ & Symétrie",
+            "termAr": "مصفوفة المرور (جيوب التمام الموجهة) والتماثل",
+            "summaryFr": "aᵢⱼ = cos(x'ᵢ, xⱼ) relie deux repères orthonormés et vérifie aᵢₖaⱼₖ = δᵢⱼ.",
+            "explanationAr": "عند تغيير المحاور من {oxᵢ} إلى {ox'ᵢ} نستخدم مصفوفة جيوب التمام الموجهة aᵢⱼ = cos(x'ᵢ, xⱼ) والتي هي مصفوفة متعامدة (aᵢₖaⱼₖ = δᵢⱼ). كما يُسمى الموتر متماثلاً إذا كان Tᵢⱼ = Tⱼᵢ، وغير متماثل (Antisymétrique) إذا كان Tᵢⱼ = −Tⱼᵢ وعناصر قطره معدومة (Tᵢᵢ = 0).",
+            "formula": "P'ᵢ = aᵢⱼPⱼ  |  T'ᵢⱼ = aᵢₖaⱼₗTₖₗ  |  aᵢₖaⱼₖ = δᵢⱼ",
+            "formulaLegend": [
+              { "symbol": "aᵢⱼ", "meaningFr": "Cosinus directeurs cos(x'ᵢ, xⱼ)", "meaningAr": "جيوب التمام الموجهة (ليست متماثلة بالضرورة)" },
+              { "symbol": "Tᵢⱼ = Tⱼᵢ", "meaningFr": "Tenseur symétrique", "meaningAr": "موتر متماثل" },
+              { "symbol": "Tᵢⱼ = −Tⱼᵢ", "meaningFr": "Antisymétrique (diagonale nulle Tᵢᵢ = 0)", "meaningAr": "موتر متناظر (قطره الرئيسي صفري)" }
+            ],
+            "videoUrl": "https://www.youtube.com/results?search_query=changement+de+base+tenseur+matrice+de+passage+elasticite",
+            "videoLabel": "Voir l'explication vidéo"
+          },
+          "questions": [
+            {
+              "id": "q3-1",
+              "promptFr": "Si Dᵢⱼ est un tenseur antisymétrique, que vaut la forme quadratique Dᵢⱼ xᵢ xⱼ (Série 1, Ex. 5) ?",
+              "promptAr": "إذا كان Dᵢⱼ موتراً متناظراً (Antisymétrique)، فما قيمة العبارة Dᵢⱼ xᵢ xⱼ؟",
+              "formula": "Dᵢⱼ = −Dⱼᵢ  et  Dᵢᵢ = 0",
+              "options": [
+                { "id": "a", "text": "D₁₁x₁² + D₂₂x₂² + D₃₃x₃²", "isFormula": true },
+                { "id": "b", "text": "2(D₁₂x₁x₂ + D₁₃x₁x₃ + D₂₃x₂x₃)", "isFormula": true },
+                { "id": "c", "text": "0", "isFormula": true },
+                { "id": "d", "text": "1", "isFormula": true }
               ],
               "correctOptionId": "c",
-              "explanationAr": "بما أن التشوه النسبي ε = ΔL / L₀ هو نسبة طول على طول فهو مقدار بدون وحدة. لذلك يأخذ معامل يونغ E نفس وحدة الإجهاد σ، أي الباسكال (Pa)، ويُعبّر عنه عادةً بالغيغاباسكال (GPa) للمعادن.",
-              "explanationFr": "ε étant sans dimension, E a exactement la même unité que la contrainte σ (le Pascal, souvent exprimé en GPa)."
+              "explanationAr": "لأن العناصر القطرية معدومة (D₁₁=D₂₂=D₃₃=0)، وكل زوج متقابل يلغي بعضه البعض (D₁₂x₁x₂ + D₂₁x₂x₁ = 0)، إذن المجموع الكلي يساوي الصفر دائماً.",
+              "explanationFr": "La diagonale est nulle et les termes croisés se compensent deux à deux → Dᵢⱼ xᵢ xⱼ = 0."
+            },
+            {
+              "id": "q3-2",
+              "promptFr": "Quelle est la nature du tenseur Bᵢⱼ = εᵢⱼₖ aₖ (Série 1, Ex. 6) ?",
+              "promptAr": "ما هي طبيعة الموتر Bᵢⱼ = εᵢⱼₖ aₖ (السلسلة 1، التمرين 6)؟",
+              "formula": "Bᵢⱼ = εᵢⱼₖ aₖ",
+              "options": [
+                { "id": "a", "text": "Tenseur symétrique", "isFormula": false },
+                { "id": "b", "text": "Tenseur antisymétrique", "isFormula": false },
+                { "id": "c", "text": "Matrice diagonale", "isFormula": false },
+                { "id": "d", "text": "Matrice identité", "isFormula": false }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "كل عناصر القطر الرئيسي معدومة (B₁₁=B₂₂=B₃₃=0) وعناصر خارج القطر تحقق B₁₂ = a₃ = −B₂₁، وB₁₃ = −a₂ = −B₃₁، وB₂₃ = a₁ = −B₃₂. فهو موتر غير متماثل (Antisymétrique).",
+              "explanationFr": "Bᵢᵢ = 0 et Bᵢⱼ = −Bⱼᵢ : Bᵢⱼ est donc un tenseur antisymétrique."
+            },
+            {
+              "id": "q3-3",
+              "promptFr": "Dans la Série 1 (Ex. 10), comment calcule-t-on chaque terme aᵢⱼ de la matrice de passage ?",
+              "promptAr": "في السلسلة 1 (التمرين 10)، كيف يُحسب كل عنصر aᵢⱼ من مصفوفة المرور؟",
+              "formula": "X'ᵢ = aᵢⱼ Xⱼ",
+              "options": [
+                { "id": "a", "text": "aᵢⱼ = e'ᵢ · eⱼ (produit scalaire)", "isFormula": true },
+                { "id": "b", "text": "aᵢⱼ = e'ᵢ ∧ eⱼ (produit vectoriel)", "isFormula": true },
+                { "id": "c", "text": "aᵢⱼ = eᵢ · eⱼ", "isFormula": true },
+                { "id": "d", "text": "aᵢⱼ = e'ᵢ + eⱼ", "isFormula": true }
+              ],
+              "correctOptionId": "a",
+              "explanationAr": "بما أن الأساسين متعامدان وواحديان، فإن aᵢⱼ = cos(e'ᵢ, eⱼ) = e'ᵢ · eⱼ (الجداء السلمي بين الشعاع i من الأساس الجديد والشعاع j من الأساس القديم). وانتبه: المصفوفة ليست متماثلة دائماً.",
+              "explanationFr": "Les bases étant unitaires, aᵢⱼ = cos(e'ᵢ, eⱼ) = e'ᵢ · eⱼ."
+            }
+          ]
+        },
+        {
+          "id": "ch1-l4",
+          "title": "Quadrique, Diagonalisation & Invariants",
+          "titleAr": "السطح الرباعي، التقطير والثوابت",
+          "icon": "spring",
+          "xpReward": 30,
+          "concept": {
+            "termFr": "Équation séculaire & Invariants I₁, I₂, I₃",
+            "termAr": "المعادلة المميزة والثوابت الثلاثة للموتر",
+            "summaryFr": "Les valeurs principales (S₁, S₂, S₃) sont les racines de |Sᵢⱼ − λδᵢⱼ| = 0. Les invariants ne changent jamais lors d'un changement de repère.",
+            "explanationAr": "كل موتر متماثل يقبل 3 اتجاهات رئيسية متعامدة تكون فيها المصفوفة قطرية بقيم (S₁, S₂, S₃) نجدها بحل المعادلة المميزة من الدرجة الثالثة |Sᵢⱼ − λδᵢⱼ| = 0. معاملات هذه المعادلة (I₁, I₂, I₃) تبقى ثابتة مهما غيرنا المحاور المرجعية.",
+            "formula": "−λ³ + I₁λ² − I₂λ + I₃ = 0",
+            "formulaLegend": [
+              { "symbol": "I₁", "meaningFr": "Sᵢᵢ = S₁₁ + S₂₂ + S₃₃ = trace(S)", "meaningAr": "الثابت الخطي (مجموع القطر)" },
+              { "symbol": "I₂", "meaningFr": "½(SᵢᵢSⱼⱼ − SᵢⱼSᵢⱼ)", "meaningAr": "الثابت التربيعي" },
+              { "symbol": "I₃", "meaningFr": "det(Sᵢⱼ) = εᵢⱼₖ S₁ᵢS₂ⱼS₃ₖ", "meaningAr": "الثابت التكعيبي (المحدد)" }
+            ],
+            "videoUrl": "https://www.youtube.com/results?search_query=diagonalisation+tenseur+invariants+equation+seculaire+elasticite",
+            "videoLabel": "Voir l'explication vidéo"
+          },
+          "questions": [
+            {
+              "id": "q4-1",
+              "promptFr": "Quelle est l'expression du premier invariant linéaire I₁ d'un tenseur Sᵢⱼ ?",
+              "promptAr": "ما هي عبارة الثابت الخطي الأول I₁ للموتر Sᵢⱼ؟",
+              "formula": "F(λ) = −λ³ + I₁λ² − I₂λ + I₃ = 0",
+              "options": [
+                { "id": "a", "text": "det(Sᵢⱼ)", "isFormula": true },
+                { "id": "b", "text": "S₁₁ + S₂₂ + S₃₃ (trace)", "isFormula": true },
+                { "id": "c", "text": "S₁₁S₂₂S₃₃", "isFormula": true },
+                { "id": "d", "text": "S₁₂² + S₁₃² + S₂₃²", "isFormula": true }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "الثابت الأول I₁ هو أثر المصفوفة (Trace)، أي مجموع العناصر القطرية: I₁ = Sᵢᵢ = S₁₁ + S₂₂ + S₃₃ = S₁ + S₂ + S₃.",
+              "explanationFr": "I₁ = Sᵢᵢ = S₁₁ + S₂₂ + S₃₃ = trace(Sᵢⱼ)."
+            },
+            {
+              "id": "q4-2",
+              "promptFr": "Pourquoi I₁, I₂ et I₃ sont-ils appelés les invariants du tenseur ?",
+              "promptAr": "لماذا تُسمى I₁ وI₂ وI₃ ثوابت الموتر؟",
+              "formula": "|Sᵢⱼ − λδᵢⱼ| = 0",
+              "options": [
+                { "id": "a", "text": "Ils sont toujours nuls", "isFormula": false },
+                { "id": "b", "text": "Ils ne dépendent pas du système d'axes choisi", "isFormula": false },
+                { "id": "c", "text": "Ils ne s'appliquent qu'aux matrices diagonales", "isFormula": false },
+                { "id": "d", "text": "Ils sont toujours égaux à 1", "isFormula": false }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "لأن القيم الرئيسية (جذور المعادلة المميزة λ) لا تتغير بتغيير المحاور المرجعية، وبالتالي تبقى معاملات المعادلة (I₁, I₂, I₃) ثابتة في كل المعالم.",
+              "explanationFr": "Les valeurs propres étant constantes lors d'un changement de repère, I₁, I₂ et I₃ restent invariants."
+            },
+            {
+              "id": "q4-3",
+              "promptFr": "Dans la Série 1 (Ex. 7), quelle forme indicielle correspond au 3ème invariant I₃ = det(Sᵢⱼ) ?",
+              "promptAr": "في السلسلة 1 (التمرين 7)، أي صيغة دليلية تكافئ الثابت الثالث I₃ = det(Sᵢⱼ)؟",
+              "formula": "I₃ = det(Sᵢⱼ)",
+              "options": [
+                { "id": "a", "text": "εᵢⱼₖ S₁ᵢ S₂ⱼ S₃ₖ", "isFormula": true },
+                { "id": "b", "text": "δᵢⱼ Sᵢⱼ", "isFormula": true },
+                { "id": "c", "text": "½(SᵢᵢSⱼⱼ − Sᵢⱼ²)", "isFormula": true },
+                { "id": "d", "text": "Sᵢᵢ Sⱼⱼ Sₖₖ", "isFormula": true }
+              ],
+              "correctOptionId": "a",
+              "explanationAr": "بنشر εᵢⱼₖ S₁ᵢ S₂ⱼ S₃ₖ على التبديلات الست غير المعدومة نجد نفس عبارة المحدد: S₁₁S₂₂S₃₃ + 2S₁₂S₁₃S₂₃ − S₁₁S₂₃² − S₂₂S₁₃² − S₃₃S₁₂².",
+              "explanationFr": "Le développement de εᵢⱼₖ S₁ᵢ S₂ⱼ S₃ₖ donne exactement le déterminant d'une matrice 3×3 symétrique."
             }
           ]
         }
