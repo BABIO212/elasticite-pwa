@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "appTitle": "MécaPath",
+    "moduleTitle": "Élasticité",
+    "moduleTitleAr": "علم المرونة",
+    "tagline": "Parcours interactif de Génie Mécanique",
+    "taglineAr": "مسار تفاعلي في الهندسة الميكانيكية",
+    "ui": {
+      "chapterPrefix": "Chapitre",
+      "chapterPrefixAr": "الفصل",
+      "startLesson": "Commencer",
+      "reviewLesson": "Revoir",
+      "lockedLabel": "Terminez la leçon précédente",
+      "startQuiz": "Passer au quiz",
+      "startQuizAr": "ابدأ التمرين",
+      "checkAnswer": "Vérifier",
+      "checkAnswerAr": "تحقق",
+      "continueBtn": "Continuer",
+      "continueBtnAr": "متابعة",
+      "finishBtn": "Terminer",
+      "finishBtnAr": "إنهاء",
+      "backToPath": "Retour au parcours",
+      "backToPathAr": "العودة للمسار",
+      "correctTitle": "Excellent !",
+      "correctTitleAr": "أحسنت! إجابة صحيحة",
+      "incorrectTitle": "Pas tout à fait",
+      "incorrectTitleAr": "إجابة غير صحيحة، حاول فهم الشرح",
+      "retryBadge": "À revoir · إعادة",
+      "completeTitle": "Leçon terminée !",
+      "completeTitleAr": "أتممت الدرس بنجاح",
+      "conceptLabel": "Concept clé · مفهوم أساسي",
+      "formulaLabel": "Formule · القانون",
+      "watchVideo": "Voir l'explication vidéo",
+      "watchVideoAr": "شاهد الشرح بالفيديو",
+      "streakLabel": "Jours",
+      "xpLabel": "XP",
+      "accuracyLabel": "Précision",
+      "progressLabel": "Progression",
+      "installApp": "Installer l'app",
+      "resetProgress": "Réinitialiser la progression",
+      "resetConfirm": "Voulez-vous vraiment effacer votre XP, votre série et votre progression ?",
+      "offlineNotice": "Mode hors ligne actif"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "number": 1,
+      "title": "Contraintes & Loi de Hooke",
+      "titleAr": "الإجهادات وقانون هوك",
+      "description": "Bases de la résistance des matériaux : contrainte normale et comportement élastique linéaire.",
+      "descriptionAr": "أساسيات مقاومة المواد: الإجهاد العمودي والسلوك المرن الخطي.",
+      "lessons": [
+        {
+          "id": "ch1-l1",
+          "title": "Contrainte normale",
+          "titleAr": "الإجهاد العمودي",
+          "icon": "compress",
+          "xpReward": 20,
+          "concept": {
+            "termFr": "La contrainte normale (σ)",
+            "termAr": "الإجهاد العمودي",
+            "summaryFr": "Intensité d'une force normale appliquée par unité de surface.",
+            "explanationAr": "عندما تتعرض قطعة ميكانيكية لقوة شدّ أو ضغط عمودية على مقطعها العرضي، نسمي حاصل قسمة هذه القوة على مساحة المقطع بالإجهاد العمودي. تقاس القوة بالنيوتن (N) والمساحة بالمتر المربع (m²)، لذلك وحدة الإجهاد في النظام الدولي هي الباسكال (Pa)، وغالباً ما نستخدم الميغاباسكال (MPa) في الهندسة الميكانيكية لأن 1 MPa = 1 N/mm².",
+            "formula": "σ = F / S",
+            "formulaLegend": [
+              { "symbol": "σ", "meaningFr": "Contrainte normale (Pa ou MPa)", "meaningAr": "الإجهاد العمودي" },
+              { "symbol": "F", "meaningFr": "Force normale appliquée (N)", "meaningAr": "القوة العمودية المطبّقة" },
+              { "symbol": "S", "meaningFr": "Aire de la section droite (m² ou mm²)", "meaningAr": "مساحة المقطع العرضي" }
+            ],
+            "videoUrl": "https://www.youtube.com/results?search_query=contrainte+normale+RDM+elasticite+cours",
+            "videoLabel": "Voir l'explication vidéo"
+          },
+          "questions": [
+            {
+              "id": "q-1",
+              "promptFr": "Une barre de section S = 200 mm² est soumise à une force de traction F = 10 000 N. Quelle est la contrainte normale σ ?",
+              "promptAr": "قضيب مساحة مقطعه 200 mm² يخضع لقوة شد قدرها 10 000 N. ما هي قيمة الإجهاد العمودي σ؟",
+              "formula": "σ = F / S   |   1 MPa = 1 N/mm²",
+              "options": [
+                { "id": "a", "text": "20 MPa", "isFormula": true },
+                { "id": "b", "text": "50 MPa", "isFormula": true },
+                { "id": "c", "text": "500 MPa", "isFormula": true },
+                { "id": "d", "text": "5 MPa", "isFormula": true }
+              ],
+              "correctOptionId": "b",
+              "explanationAr": "نطبق القانون مباشرة: σ = F / S = 10 000 / 200 = 50 N/mm². وبما أن 1 N/mm² يساوي 1 MPa، فإن النتيجة الصحيحة هي 50 MPa.",
+              "explanationFr": "σ = 10 000 N / 200 mm² = 50 N/mm² = 50 MPa."
+            }
+          ]
+        },
+        {
+          "id": "ch1-l2",
+          "title": "Loi de Hooke",
+          "titleAr": "قانون هوك",
+          "icon": "spring",
+          "xpReward": 25,
+          "concept": {
+            "termFr": "Loi de Hooke uniaxiale",
+            "termAr": "قانون هوك في الحالة أحادية المحور",
+            "summaryFr": "Proportionnalité entre la contrainte et la déformation dans le domaine élastique.",
+            "explanationAr": "في المجال المرن الخطي للمادة، يتناسب الإجهاد العمودي (σ) طردياً مع التشوه النسبي الطولي (ε). ثابت التناسب يُسمى معامل يونغ (E) ويعبّر عن صلابة المادة (مقاومتها للتشوه): فكلما كان معامل يونغ أكبر كانت المادة أصلب، مثل الفولاذ مقارنةً بالألمنيوم.",
+            "formula": "σ = E · ε    avec    ε = ΔL / L₀",
+            "formulaLegend": [
+              { "symbol": "E", "meaningFr": "Module de Young (GPa ou MPa)", "meaningAr": "معامل يونغ (الصلابة)" },
+              { "symbol": "ε", "meaningFr": "Déformation longitudinale (sans unité)", "meaningAr": "التشوه النسبي الطولي" },
+              { "symbol": "ΔL / L₀", "meaningFr": "Allongement relatif de la barre", "meaningAr": "الاستطالة مقسومة على الطول الأصلي" }
+            ],
+            "videoUrl": "https://www.youtube.com/results?search_query=loi+de+hooke+module+de+young+elasticite",
+            "videoLabel": "Voir l'explication vidéo"
+          },
+          "questions": [
+            {
+              "id": "q-2",
+              "promptFr": "Selon la loi de Hooke (σ = E · ε), quelle est l'unité du module de Young E dans le Système International ?",
+              "promptAr": "حسب قانون هوك (σ = E · ε)، ما هي وحدة معامل يونغ E في النظام الدولي للوحدات؟",
+              "formula": "E = σ / ε",
+              "options": [
+                { "id": "a", "text": "N (Newton)", "isFormula": true },
+                { "id": "b", "text": "m / m (sans unité)", "isFormula": true },
+                { "id": "c", "text": "Pa (Pascal)", "isFormula": true },
+                { "id": "d", "text": "N · m (Newton-mètre)", "isFormula": true }
+              ],
+              "correctOptionId": "c",
+              "explanationAr": "بما أن التشوه النسبي ε = ΔL / L₀ هو نسبة طول على طول فهو مقدار بدون وحدة. لذلك يأخذ معامل يونغ E نفس وحدة الإجهاد σ، أي الباسكال (Pa)، ويُعبّر عنه عادةً بالغيغاباسكال (GPa) للمعادن.",
+              "explanationFr": "ε étant sans dimension, E a exactement la même unité que la contrainte σ (le Pascal, souvent exprimé en GPa)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

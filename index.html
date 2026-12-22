@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Application mobile-first interactive pour maîtriser les modules de Génie Mécanique en français et en arabe." />
+  <meta name="theme-color" content="#1e9e63" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>MécaPath</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sticky Top Header (Home / Map View) -->
+    <header id="app-header" class="top-header" hidden>
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="./icon.svg" alt="" width="34" height="34" />
+          </div>
+          <div class="brand-text">
+            <h1 id="app-title" class="brand-title"></h1>
+            <p id="module-badge" class="brand-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="stats-bar" aria-label="Progression">
+          <div class="stat-pill stat-streak" id="stat-streak" title="Série quotidienne">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 2.1c.3 2.5-.6 4.7-2.2 6.5-.3-1.4-.9-2.6-1.9-3.6-.2 2.4-1.6 4.2-2.9 5.9C5.2 12.7 4.5 14.3 4.5 16c0 3.9 3.3 6.5 7.5 6.5s7.5-2.6 7.5-6.6c0-2.5-1.1-4.8-2.4-6.7-.9-1.3-2.1-3.3-3.6-7.1Zm-1.4 17.4c-1.9 0-3.3-1.2-3.3-2.9 0-1.2.6-2.2 1.7-3.2.2.8.6 1.4 1.3 1.7.1-1.3.8-2.5 1.9-3.4.9 1.6 1.7 3 1.7 4.7 0 1.8-1.4 3.1-3.3 3.1Z"/>
+            </svg>
+            <span id="streak-count">0</span>
+          </div>
+
+          <div class="stat-pill stat-xp" id="stat-xp" title="Points d'expérience">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5Z"/>
+            </svg>
+            <span id="xp-count">0</span>
+          </div>
+
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Changer le thème" title="Thème clair / sombre">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Loading & Error State -->
+    <main id="loading-view" class="status-view" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="status-text">Chargement du module…</p>
+    </main>
+
+    <main id="error-view" class="status-view" hidden aria-live="assertive">
+      <div class="error-card">
+        <h2 class="error-title">Impossible de charger <code>data.json</code></h2>
+        <p class="error-desc">
+          Ouvrez cette application via un serveur HTTP local (ex. <code>python3 -m http.server</code>) ou hébergez-la sur GitHub Pages.
+        </p>
+        <button type="button" id="retry-load-btn" class="btn btn-primary">Réessayer</button>
+      </div>
+    </main>
+
+    <!-- View 1: Vertical Path / Map -->
+    <main id="map-view" class="map-view" hidden>
+      <div class="offline-banner" id="offline-banner" hidden></div>
+
+      <section id="progress-summary" class="progress-summary" aria-label="Progression globale">
+        <div class="progress-meta">
+          <span id="progress-label" class="progress-label"></span>
+          <span id="progress-value" class="progress-value"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+      </section>
+
+      <div id="chapters-container" class="chapters-container"></div>
+
+      <footer class="map-footer">
+        <button type="button" id="install-btn" class="footer-pill install-pill" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span id="install-btn-label"></span>
+        </button>
+
+        <button type="button" id="reset-btn" class="footer-link"></button>
+      </footer>
+    </main>
+
+    <!-- View 2: Interactive Lesson Flow -->
+    <section id="lesson-view" class="lesson-view" hidden aria-label="Leçon en cours">
+      <header class="lesson-header">
+        <div class="lesson-header-inner">
+          <button type="button" id="exit-lesson-btn" class="icon-btn icon-btn-subtle" aria-label="Quitter la leçon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <div class="progress-track lesson-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-progress-bar">
+            <div class="progress-fill" id="lesson-progress-fill"></div>
+          </div>
+
+          <span id="lesson-step-label" class="lesson-step-label" dir="ltr"></span>
+        </div>
+      </header>
+
+      <div id="lesson-stage" class="lesson-stage" aria-live="polite"></div>
+
+      <!-- Sticky Bottom Feedback + Action Drawer -->
+      <div id="lesson-footer" class="lesson-footer">
+        <div id="feedback-banner" class="feedback-banner" hidden role="status" aria-live="polite"></div>
+        <div class="lesson-footer-inner">
+          <button type="button" id="lesson-action-btn" class="btn btn-primary btn-block"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
